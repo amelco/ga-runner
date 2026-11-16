@@ -1,6 +1,6 @@
 # ga-runner.sh
 
-Install and start a self-hosted GitHub Actions runner for one repository on Linux with systemd.
+Install and start a self-hosted GitHub Actions runner for one repository on Linux.
 
 The runner is verified by SHA-256.
 
