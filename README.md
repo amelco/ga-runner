@@ -17,7 +17,25 @@ Run as a normal user (the script calls `sudo` itself); needs ~1 GB free per runn
 
 To get a token: repo **Settings → Actions → Runners → New self-hosted runner**.
 
-Execute `./ga-runner --help` to more details.
+Execute `./ga-runner --help` to more details:
+
+```
+Usage: ga-runner.sh -url <repository-url> [-token <registration-token>] [-name <runner-name>]
+
+  -url URL     GitHub repository URL (mandatory).
+               https://github.com/owner/repo, git@github.com:owner/repo.git
+               and owner/repo are accepted.
+
+  -token TOKEN Runner registration token. Mandatory only when the runner is
+               not installed yet; if omitted, the script prompts for it.
+               Prefer the prompt: a token passed on the command line is
+               visible in the process list while the script runs.
+
+  -name NAME   Runner name, used to add another runner/service for the same
+               repository. Omit it for the default runner. Names must start
+               with a letter or digit and may contain letters, digits, '.',
+               '_' and '-'.
+```
 
 ## What it does
 
