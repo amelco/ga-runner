@@ -53,8 +53,6 @@ Usage: $(basename -- "$0") -url <repository-url> [-token <registration-token>] [
 
   -token TOKEN Runner registration token. Mandatory only when the runner is
                not installed yet; if omitted, the script prompts for it.
-               Prefer the prompt: a token passed on the command line is
-               visible in the process list while the script runs.
 
   -name NAME   Runner name, used to add another runner/service for the same
                repository. Omit it for the default runner. Names must start
