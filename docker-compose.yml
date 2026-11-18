@@ -1,0 +1,25 @@
+services:
+  runner:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 2m
+    cpuset: "0-3"
+    mem_limit: 8g
+    memswap_limit: 8g
+    env_file: .env
+    environment:
+      HOME: /home/runner
+      RUNNER_TOOL_CACHE: /home/runner/_work/_tool
+      DOTNET_INSTALL_DIR: /home/runner/_work/_tool/dotnet
+    volumes:
+      - runner-data:/home/runner
+      - ${DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  runner-data:
